@@ -582,3 +582,11 @@ Each client agent has:
 - **Fix:** balance topped up ~10:37 SAST Oct 15; heartbeat at 12:06 detected + fixed the tunnel loops (kickstart both LaunchAgents) and reported everything to Mr D.
 - **LESSON / STANDING RULE:** *alerting must never depend on the model it is meant to alert about.* A provider-independent watchdog (plain shell/cron → WhatsApp + email) must ping the model API/balance and scream on 402/401/5xx. This is now **P1** alongside the alert-channel fix (131047).
 - **Related:** the `131047` alert-channel bug (WhatsApp "Re-engagement message" failures to 27615274429) is still open — the very channel we'd alert on failed twice on Oct 14. Outdated cloudflared (2026.5.2 → 2026.10.0) is a likely contributor to recurring tunnel flaps/loops.
+
+## 🚨 INCIDENT (2026-12-05 09:36 → 2026-12-06 15:40) — ~30h DeepSeek balance outage, silent to customers but LOUD in alerts
+
+- **What:** `is_available=false` continuously (~30h, 93 watchdog runs). CNY −0.37; the account had no spendable balance until a **USD 9.97** top-up appeared at 15:40 Dec 6.
+- **Impact:** AI paths (portal chat, WhatsApp auto-reply, site AI, DocChat) unavailable — but **0 site hits** in the window and no 402s in app logs ⇒ no live-customer damage. 9 alert emails Dec 6 + 7 Dec 5.
+- **Watchdog currency bug (fixed 2026-12-06 16:48):** low-balance was judged on **CNY only**, so a negative CNY balance with a healthy USD top-up re-alerted `low_balance` every 2h forever. Now uses max spendable balance across currencies (CNY-equivalent, USD×7.1).
+- **STANDING RULE reinforced:** the watchdog must key `balance_empty` on `is_available` (authoritative) and low-balance on the **best currency** balance — never a single hardcoded currency.
+- **Runway after fix:** USD 9.97 ≈ 70 CNY-equiv, ~23 CNY/day burn ⇒ 2–3 days. Top-ups are still manual — a **fallback provider** (plan in `memory/fallback-model-plan.md`) remains the real fix.

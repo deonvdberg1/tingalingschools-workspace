@@ -85,12 +85,32 @@ except Exception: print(''); raise SystemExit
 for b in (d.get('balance_infos') or []):
     if b.get('currency')=='CNY': print(b.get('total_balance','')); break
 " 2>/dev/null)
-  log "  balance probe: http=$BAL_CODE available=$AVAIL cny=$CNY"
+  # Best spendable balance across currencies, expressed in CNY-equivalent.
+  # Why (2026-12-06): the account can hold a positive USD top-up while CNY sits
+  # negative; reading CNY alone produced a permanent false "low_balance" (and a
+  # re-alert every 2h) even though is_available=true and calls succeeded.
+  BEST=$(echo "$BAL_BODY" | python3 -c "
+import sys,json,re
+raw=sys.stdin.read()
+m=re.search(r'\{.*\}',raw,re.S)
+if not m: print(''); raise SystemExit
+try: d=json.loads(m.group(0))
+except Exception: print(''); raise SystemExit
+FX={'CNY':1.0,'USD':7.1}
+vals=[]
+for b in (d.get('balance_infos') or []):
+    try: t=float(b.get('total_balance') or 0)
+    except Exception: continue
+    fx=FX.get(b.get('currency'),0)
+    if fx: vals.append(t*fx)
+print(f'{max(vals):.2f}' if vals else '')
+" 2>/dev/null)
+  log "  balance probe: http=$BAL_CODE available=$AVAIL cny=$CNY best_cny_equiv=$BEST"
 
   if [ "$BAL_CODE" != "200" ]; then
     STATUS="provider_down"; DETAIL="balance API http $BAL_CODE"
   elif [ "$AVAIL" = "false" ]; then
-    STATUS="balance_empty"; DETAIL="is_available=false (CNY $CNY)"
+    STATUS="balance_empty"; DETAIL="is_available=false (CNY $CNY, best CNY-equiv $BEST)"
   fi
 
   # ── 2. Inference probe (catches 402 on real calls even if balance looks ok) ──
@@ -112,9 +132,10 @@ for b in (d.get('balance_infos') or []):
   fi
 
   # ── low-balance warning (only when otherwise healthy) ──
-  if [ "$STATUS" = "ok" ] && [ -n "$CNY" ]; then
-    LOW=$(python3 -c "print('1' if float('$CNY') < float('$LOW_BALANCE_CNY') else '0')" 2>/dev/null)
-    [ "$LOW" = "1" ] && { STATUS="low_balance"; DETAIL="CNY balance $CNY below $LOW_BALANCE_CNY"; }
+  # Judged on the best currency balance (CNY-equivalent), not CNY alone.
+  if [ "$STATUS" = "ok" ] && [ -n "$BEST" ]; then
+    LOW=$(python3 -c "print('1' if float('$BEST') < float('$LOW_BALANCE_CNY') else '0')" 2>/dev/null)
+    [ "$LOW" = "1" ] && { STATUS="low_balance"; DETAIL="best balance CNY-equiv $BEST (CNY $CNY) below $LOW_BALANCE_CNY"; }
   fi
 fi
 
