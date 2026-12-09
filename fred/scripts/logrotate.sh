@@ -49,6 +49,7 @@ for f in "$BASE"/logs/*.log; do
   rotate_one "$f"
 done
 rotate_one "$BASE/whatsapp-server/healthcheck.log"
+rotate_one "$BASE/whatsapp-server/cloudflared-named.log"   # tingaling tunnel — was uncovered until 2026-12-08
 
 # prune old archives
 find "$ARCHIVE" -name '*.log.gz' -type f -mtime +"$KEEP_DAYS" -delete 2>/dev/null
