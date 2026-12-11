@@ -703,3 +703,18 @@ Rolling heartbeat logs moved out of current_task.md to keep it lean. Newest-firs
 - Whole studio moved to `ink/`; public share stays at `fred/products/manga/` → https://files.autoeffortless.com/manga/
 - Ink idle since Sep 13 19:47 — awaiting Mr D verdict.
 - ⚠️ Cross-agent `sessions_send` blocked by config (`tools.sessions.visibility`); Fred↔Ink uses the gateway chatCompletions API (`openclaw/ink`). Needs `tools.sessions.visibility=all` for direct messaging.
+
+
+<!-- archived from current_task.md 2026-12-10 18:48 -->
+
+### 02:48 SAST (Dec 10) — heartbeat: all green, 6th auto-update reminder
+- Watchdog `ok` (02:47): balance http=200 available=true, **cny −0.37**, best_cny_equiv **66.67** (−0.07 since 00:48 ⇒ ~0.84 CNY/day idle ⇒ **~79 days runway**), inference 200, gateway 200, `alerted_at 0`.
+- Ports all **200**; **11 cloudflared procs** (8 distinct tunnels); **9/9 public hosts 200**.
+- **✅ ZERO errors on Dec 10 at 02:48** — 0 non-DNS + 0 DNS-retry ⇒ ~7h48m clean since last blip Dec 9 19:00.
+- 🔴 macOS auto-update **STILL ARMED**, AC overnight; no `/macOS Install Data`, no reboot (up 23d 23:38). No setting touched.
+- Enrol health ok; backup `2026-12-10_02-00` ✅ 52M; traffic 0 today (Dec 9 closed 7).
+- Disk 44% (20Gi free); load 1.92/1.85/1.78; 22 plists / 21 loaded; gateway RSS 621MB (sawtooth); Wi-Fi only; cloudflared 2026.5.2.
+
+### Earlier (Dec 9–10) — archived
+- 00:48 heartbeat archived in `memory/2026-12-10.md` (cny −0.37, best_cny_equiv 66.74, zero errors, 5th auto-update reminder).
+- Dec 9: 3 QUIC blips (14:12 155 errs, 18:24 117, 19:00 10) + 70 DNS retries — all self-healed, 0 user-visible impact.

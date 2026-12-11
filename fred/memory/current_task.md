@@ -1,47 +1,46 @@
-# Current Task — updated 2026-12-10 00:48 SAST
+# Current Task — updated 2026-12-11 00:48 SAST
 
-## Status: ✅ INFRA GREEN · 9/9 hosts 200 · **0 tunnel errors on Dec 10** · 🔴 macOS auto-update STILL ARMED + Mac on AC power (no install started, no reboot, up 23d 21:38) · gateway RSS 981MB (down from 1239MB, sawtooth) · disk 44% / 20Gi free · runway ~40–79 days idle · cloudflared 2026.5.2 · Wi-Fi only
+## Status: 🟢 GREEN — tracking+ngkerk flaps STOPPED on their own at 22:03Z (self-reconnect after precheck) → 45 min clean · 9/9 hosts 200 · 8/8 ports 200 · 🔴 macOS auto-update STILL ARMED + AC (18th ask) · backup 02:00 ✅ · gateway RSS 711MB · disk 43% / 21Gi free · runway ~48 days · en0 inactive
 
-### 00:48 SAST (Dec 10) — heartbeat: all green, zero tunnel errors; auto-update risk unchanged (5th reminder)
-- Watchdog `ok` (00:46): balance http=200 available=true, **cny −0.37**, best_cny_equiv **66.74** (−0.14 since 22:48 ⇒ ~0.84–1.7 CNY/day idle ⇒ **~40–79 days runway**), inference 200, gateway 200, `alerted_at 0`.
-- Ports 3000/3001/3015/8080/8091/8092/8099/18789 all **200**; **8 cloudflared procs** (fred, main, enrol, tracking, files, ngkerk, riverwhisperer, tingaling); **9/9 public hosts 200** (app, autoeffortless.com, fred, files, tingalingschools, enrol, theriverwhisperer.co.za, ngkerk, whatsapp).
-- **✅ ZERO errors on Dec 10 so far** — 0 non-DNS + 0 DNS-retry lines across all 8 tunnel logs (5 in `fred/logs`, ngkerk + river in their own workspaces). Dec 9 closed at 163 non-DNS (3 QUIC blips: 14:12, 18:24, 19:00) + 70 DNS retries; **no blip since 19:00** (~5h50m clean). Log mtimes fresh (river 00:26, files 00:32) = not stale.
-- **🔴 macOS AUTO-UPDATE: STILL ARMED, Mac on AC power overnight** — `AutomaticallyInstallMacOSUpdates=1`, `AutomaticDownload=1`, `CriticalUpdateInstall=1`; `softwareupdate -l` still offers **macOS 27.2.1 (11.2GB, restart)**, Tahoe 26.7.3 (3.1GB, restart), Safari 27.2. **No `/macOS Install Data`, no reboot** (up 23d 21:38) ⇒ nothing installed overnight so far. **No system setting touched.**
-  - **Ask (5th, one word suffices):** "off" = I disable auto-install + auto-download now (controlled window later); or name a window and I supervise + verify 21 loaded LaunchAgents / 22 plists + 9 hosts after.
-- Enrol health `ok` (00:48:25) public `/api/enrol/health`: 106 cols / 2 subs / 0 pending / dryRun=false.
-- Traffic: **0 pageviews / 0 events today** (expected at 00:48). Dec 9 closed at **7** pageviews (2 new late-evening: `/` 21:57, `/SpecialNeeds` 22:06), Dec 8 = 15, Dec 7 = 5.
-- Disk **44% (20Gi free)**; load 1.95/1.79/1.70; **backup `2026-12-09_02-00` ✅** (today's 02:00 run pending); **22 plists / 21 loaded** com.autoeffortless LaunchAgents.
-- **Gateway RSS 981MB (00:48)** vs 1239 (22:48) vs 1081 (20:48) — sawtooth, no monotonic leak. **No restart.** Lifetime CPU counter 89.9% (avg, not current).
-- Wi-Fi only (en1 192.168.3.54 active; en0 **inactive**). cloudflared **2026.5.2** (recommended 2026.12.0).
-- **ESCALATE to Mr D:** (1) **macOS auto-update/reboot — 5th reminder**, (2) **Ethernet into en0** (root cause of all QUIC/DNS blips), (3) 5 GHz SSID, (4) cloudflared 2026.5.2 → 2026.12.0, (5) `--protocol http2` fallback.
+### 00:48 SAST (Dec 11) — heartbeat: all green, flap resolved without restart
+- **tracking & ngkerk: 0 failures 22:04Z→22:48Z (45 min).** Both had failed continuously 20:00Z→22:03Z (tracking 6–18 hits/10min, ngkerk 169 hits since 19:00Z), then at **22:03:08Z both dropped connIndex 0/1/2, ran a full precheck (QUIC + HTTP/2 + API all pass, `hard_fail=false`) and re-registered cleanly**. ⇒ Planned "restart those two services" **NOT needed** — self-healed; no blip taken.
+- **Root cause remains the network change** (21:40 SAST new DHCP lease `192.168.31.193`, router `192.168.31.1`, 5GHz ch44). All other 5 connectors (main/fred/enrol/files/river-whisperer) clean since 19:40Z.
+- **Service:** 8/8 ports 200; **9/9 hosts 200** (incl. theriverwhisperer.co.za, ngkerk, tingalingschools.com, app.autoeffortless.com).
+- **Watchdog ok** 00:41:37 (balance 200, cny −0.37, best_cny_equiv **65.11**, inference 200, gateway 200, `alerted_at 0`) ⇒ −0.14/4h ⇒ **~48 days runway**. Site monitor **OK 00:40:10** (index-sEmt_7y6.js, render clean).
+- **Enrol** `/api/enrol/health` ok 00:48:10 — 106 cols / 2 subs / 0 pending / dryRun=false, sheet configured.
+- **Host:** backup `2026-12-10_02-00` ✅; disk **43% (21Gi free)**; load 1.84/1.76/1.72; uptime **24d 21:38**; Gateway RSS **711MB**; 21 autoeffortless plists loaded; AC power; no `/macOS Install Data`.
+- **🔴 macOS auto-update still armed + AC (18th ask):** `AutomaticallyInstallMacOSUpdates=1`. Queued macOS 27.2.1 (11.2GB, restart) + Tahoe 26.7.3 (3.1GB, restart) + Safari 27.2. **Ask:** "off" = disable now; or name a window and I supervise + verify 9 tunnels / 21 agents / 9 hosts after.
+- **Next:** watch for a third flap cluster; if tracking/ngkerk flap again *and* hosts drop, restart just those two. Otherwise promote the http2-fallback / Ethernet-to-en0 escalation as the real fix.
 
-### 22:48 SAST (Dec 9) — heartbeat: green; no 4th blip; auto-update risk now LIVE (AC power)
-- Watchdog `ok` (22:46): balance http=200 available=true, **cny −0.37**, best_cny_equiv **66.88** (−0.07 since 20:48 ⇒ ~0.84 CNY/day idle ⇒ **~79 days runway**), inference 200, gateway 200, `alerted_at 0`.
-- Ports 3000/3001/3015/8080/8091/8092/8099/18789 all **200**; **9 cloudflared procs**; **9/9 public hosts 200** (app, autoeffortless.com, fred, files, tingalingschools, enrol, theriverwhisperer.co.za, ngkerk, whatsapp).
-- **✅ NO 4th QUIC blip.** By-hour non-DNS err counts (5 local logs): 12:00Z=94 (14:12 SAST), 16:00Z=69 (18:24 + 19:00 SAST), **18:00–22:00Z = 0**. Nothing new since 17:00Z. Day total in 5 local logs = 163 non-DNS + 70 DNS-retry; earlier 8-log figure 283 stands.
-- **🔴 macOS AUTO-UPDATE: still ARMED and now ON AC POWER** — `AutomaticallyInstallMacOSUpdates=1`, `AutomaticDownload=1`; `softwareupdate -l` still offers **macOS 27.2.1 (11.2GB, Action: restart)**, Tahoe 26.7.3 (3.1GB, restart), Safari 27.2 (recommended). `pmset -g batt` = **"Now drawing from 'AC Power'"** ⇒ both trigger conditions (AC + idle) are satisfied tonight. No `/macOS Install Data` yet, **no reboot** (up 23d 19:38). **No system setting touched** — awaiting Mr D.
-  - **Ask (4th, one word suffices):** "off" = I disable auto-install + auto-download now (controlled window later); or name a window/time and I supervise + verify 21 LaunchAgents + 9 hosts after.
-- Enrol health `ok` (22:48:09) public `/api/enrol/health`: 106 cols / 2 subs / 0 pending / dryRun=false.
-- **Traffic ticked up: 7 pageviews today** (2 new: `/` 21:57, `/SpecialNeeds` 22:06 — first since 10:19), 0 events. Dec 8 = 15, Dec 7 = 5, Dec 6 = 1.
-- Disk **44% (20Gi free)**; load 1.30/1.51/1.63 (calmer); **backup `2026-12-09_02-00` ✅**; **22 plists / 21 loaded** com.autoeffortless LaunchAgents.
-- **Gateway RSS 1239MB (22:48)** vs 1081 (20:48) vs 899 (18:48) — sawtooth continues, no monotonic leak. **No restart.** CPU 68.5% lifetime avg.
-- Wi-Fi only (en1 192.168.3.54 active; en0 **inactive**). cloudflared **2026.5.2** (recommended 2026.12.0).
-- **ESCALATE to Mr D:** (1) **macOS auto-update/reboot — now AC-powered, tonight (4th reminder)**, (2) **Ethernet into en0**, (3) 5 GHz SSID, (4) cloudflared 2026.5.2 → 2026.12.0, (5) `--protocol http2` fallback.
+### 22:48 SAST (Dec 10) — heartbeat: network changed (new subnet + 5GHz), tunnels self-healed, 2 connector flaps
+- **Root cause of today's errish (1799):** en1 got a **new DHCP lease at 21:40:35 SAST** — `yiaddr 192.168.31.193`, router `192.168.31.1`, `LastFailureStatus: network changed` (previous subnet was 192.168.3.x). Burst 19:40:29–19:40:36Z = `failed to dial to edge with quic: sendmsg: network is unreachable` (sockets still bound to old IP) → **every connector re-registered 19:40:42–19:41:11Z (≤36s)**. Zero user impact.
+- **Wi-Fi now 5GHz ch44 (160MHz), 802.11ac** — was 2.4GHz-only. ✅ Standing escalation #3 partly resolved. `en0` still **inactive** (Ethernet still unplugged, escalation #2 open).
+- **Post-change residual:** `tracking` connIndex=2 and one `ngkerk` connector cycling ~ every 5 min (`control stream encountered a failure while serving`). Last errish **20:49:47Z**; quiet 20:50–20:53Z. main/fred/enrol/files/river-whisperer clean since 19:40Z.
+- **Service:** 8/8 ports 200; **9/9 hosts 200** — note River Whisperer public host is **theriverwhisperer.co.za** (not riverwhisperer.autoeffortless.com; my first probe used the wrong name → false 000, verified 200).
+- **Watchdog ok** 22:41:19 (balance 200, cny −0.37, best_cny_equiv **65.25**, inference 200, gateway 200, `alerted_at 0`) ⇒ −0.07/2h ⇒ **~48 days runway**. Site monitor **OK 22:40:10** (index-sEmt_7y6.js, render clean).
+- **Enrol** `/api/enrol/health` ok 22:49:38 — 106 cols / 2 subs / 0 pending / dryRun=false, sheet configured.
+- **Local DNS oddity:** mDNSResponder not answering on `::1:53` **or** `127.0.0.1:53` (5/5 timeouts each) → source of `Failed to refresh protocol … lookup protocol-v2.argotunnel.com on [::1]:53`. Router 192.168.31.1 answers NOERROR. cloudflared falls back; non-fatal.
+- **Host:** backup `2026-12-10_02-00` ✅; disk **45% (19Gi free)**; load 2.11/1.81/1.71; uptime **24d 19:40** (no reboot); Gateway RSS **697MB**; 31 plists / 21 loaded.
+- **🔴 macOS auto-update still armed + AC (17th ask):** `AutomaticallyInstallMacOSUpdates=1`, `AutomaticDownload=1`; queued **macOS 27.2.1 (11.2GB, restart) + macOS Tahoe 26.7.3 (3.1GB, restart) + Safari 27.2**. No setting touched. **Ask:** "off" = disable both now; or name a window and I supervise + verify 9 tunnels / 21 agents / 9 hosts after.
+- **Plan:** if tracking/ngkerk still flapping at 00:48 heartbeat, restart only those two cloudflared services (other connectors cover; ~2s blip).
 
-# Current Task — updated 2026-12-09 20:48 SAST
+## Previous entries (newest first)
 
-## Status: ✅ INFRA GREEN · 9/9 hosts 200 · 🔴 macOS auto-install 27.2.1 STILL ARMED (up 23d 17:38 = no reboot yet) · **3rd QUIC blip today 19:00 SAST** (10 errs, self-healed, 0 impact) · gateway RSS 1081MB (899→1081, sawtooth) · disk 44%/20Gi free · runway ~80 days idle · cloudflared 2026.5.2 · Wi-Fi only
+### 20:48 SAST (Dec 10) — heartbeat: all green, 5h57m clean, 16th auto-update ask
+- **Tunnel:** last failure line of any kind **11:10:06Z** (`datagram manager` WRN, non-fatal). Grep for `control stream encountered a failure|Serve tunnel error` in all 5 logs for **13:00Z→18:48Z = 0 hits** ⇒ clean since restart (12:51Z). Remaining noise = `Failed to refresh DNS local resolver` (main 122 / tracking 131 / fred 198 / enrol 202 / files 216 lifetime) = router/ISP resolver, zero impact.
+- **Service:** 3000/3001/3015/8080/8091/8092/8099/18789 all **200**; **9/9 public hosts 200**.
+- **Watchdog `ok`** (20:41): balance 200 available, cny −0.37, inference 200, gateway 200, `alerted_at 0`. Site monitor **OK 20:40** (bundle index-sEmt_7y6.js, render clean).
+- **Enrol health `ok`** (20:48:54): 106 cols / 2 subs / 0 pending / dryRun=false, sheet configured.
+- **Backup `2026-12-10_02-00` ✅**; disk **44% (20Gi free)**; load 2.06/1.76/1.75; uptime **24d 17:39**; no `/macOS Install Data`.
+- **Gateway RSS 694MB** PID 18574 (694 @20:48, 653 @18:48) — sawtooth/GC, no leak; restart threshold >2GB unchanged.
+- **Traffic:** 0 site_hits today; Dec 9 closed 7, Dec 8 15, Dec 7 5.
+- **Network:** en1 active 192.168.3.54, en0 **inactive**, 2.4GHz — unchanged root cause.
+- **🔴 macOS AUTO-UPDATE STILL ARMED, on AC:** `AutomaticallyInstallMacOSUpdates=1`, `AutomaticDownload=1`, `CriticalUpdateInstall=1`; queued **macOS Tahoe 26.7.3 (3.1GB, restart) + macOS 27.2.1 (11.2GB, restart) + Safari 27.2**. No setting touched.
+  - **Ask (16th, one word):** "off" = disable auto-install + auto-download now; or name a window and I supervise + verify 9 tunnels / 21 loaded agents / 9 hosts after.
+- **ESCALATE to Mr D (16th):** (1) macOS auto-update/reboot armed + AC, (2) **Ethernet into en0** (root cause of every QUIC/DNS flap), (3) 5 GHz SSID, (4) cloudflared 2026.5.2 → 2026.12.0, (5) `--protocol http2` fallback.
 
-### 20:48 SAST (Dec 9) — heartbeat: green; third QUIC blip at 19:00; auto-update still armed
-- Watchdog `ok` (20:46): balance http=200 available=true, **cny −0.37**, best_cny_equiv **66.95** (−0.07 since 18:48 ⇒ ~0.84 CNY/day idle ⇒ **~80 days runway**), inference 200, gateway 200, `alerted_at 0`.
-- Ports 3000/3001/3015/8080/8091/8092/8099/18789 all **200**; **10 cloudflared procs**; **9/9 public hosts 200** (app, autoeffortless.com, fred, files, tingalingschools, enrol, theriverwhisperer.co.za, ngkerk, whatsapp).
-- **⚠️ 3rd QUIC blip today: 19:00 SAST (17:00Z)** — 10 non-DNS lines (main + ngkerk: `failed to accept QUIC stream: timeout: no recent network activity`, `datagram handler timeout`, ngkerk `unable to send local configuration error=context deadline exceeded`). Conns re-registered; **9/9 hosts 200 immediately after**. Blip timeline today: 14:12 (155 non-DNS lines), 18:24 (117), 19:00 (10) = **283 non-DNS total**. Pattern = Wi-Fi UDP jitter, now 3x/day, still 0 user-visible impact.
-- Tunnel errish today **387 across all 8 logs** (283 blip lines + **104 DNS-resolver timeouts**, spread ≤9/hour). All log mtimes fresh (17:00–20:46 = no stale-log trap).
-- **🔴 macOS AUTO-UPDATE STILL ARMED (no decision from Mr D):** `AutomaticallyInstallMacOSUpdates=1`, `AutomaticDownload=1`; `softwareupdate -l` still lists **macOS 27.2.1 (11.2GB, restart)**, Tahoe 26.7.3 (3.1GB, restart), Safari 27.2. **No `/macOS Install Data`, no reboot** (up 23d 17:38). Tonight's idle/plugged window is the exposure. **No system setting touched.**
-  - **Ask unchanged:** either I set auto-install off (controlled window), or name a window and I supervise + verify all LaunchAgents/hosts after.
-- Enrol health `ok` (20:48:12) public `/api/enrol/health`: 106 cols / 2 subs / 0 pending / dryRun=false.
-- Traffic: **5 pageviews today** (unchanged since 10:19), 0 events. Dec 8 = 15, Dec 7 = 5.
-- Disk **44% (20Gi free)**; load 2.00/1.75/1.75; **backup `2026-12-09_02-00` ✅ (52M)**; **22 com.autoeffortless LaunchAgents**.
-- **Gateway RSS 1081MB (20:48) vs 899MB (18:48)** — sawtooth (1629 → 788 → 1087 → 899 → 1081), still no monotonic leak. **No restart.** CPU 66.4% lifetime avg.
-- Wi-Fi only; cloudflared still **2026.5.2** (recommended 2026.12.0).
-- **ESCALATE to Mr D:** (1) **macOS auto-update/reboot decision (top, tonight — 3rd reminder)**, (2) **Ethernet into en0** (3 QUIC blips today = conclusive), (3) 5 GHz SSID, (4) cloudflared 2026.5.2 → 2026.12.0, (5) `--protocol http2` fallback.
+### 18:48 SAST (Dec 10) — heartbeat: all green, 5h58m clean, 15th auto-update ask
+- Tunnel: last real failure 12:50:39Z (pre-restart); 0 ctrl-stream hits 13:00Z→23:00Z. Watchdog ok (18:20/18:30/18:40), **best_cny_equiv 65.46** (16:40: 65.53 ⇒ −0.07/2h ⇒ **~0.8–1.3 CNY/day ⇒ ~48 days**). Ports 8/8, hosts 9/9. Enrol `ok` (106 cols/2 subs). Backup ✅, disk 44% (20Gi free), load 1.71, uptime 24d 15:38. Gateway RSS 653MB. Gateway auto-update armed (15th ask). 31 plists / 21 loaded — nothing missing. 0 traffic today.
+
+### 12:48 SAST (Dec 10) — heartbeat: green service, ⚠️ 13min tunnel conn-index flap (no impact)
+- Blip 10:36–10:50Z: main connIndex=1 looping (21 failures) + tracking connIndex=3 (24 failures); 3/4 indexes healthy each. fred/enrol/files recovered cleanly at 10:36–10:41Z. **No restart** — service 200 throughout, 9/9 hosts 200 sampled 3× during flap. Historical ctrl-stream clusters Nov 5/6, Nov 13/14/15 (ISP/Wi-Fi path, not config). Watchdog ok; **best_cny_equiv 65.75**. Auto-update armed (12th ask). Backup ✅, disk 44%, load 1.38, uptime 24d 09:38, GW RSS 705MB.
