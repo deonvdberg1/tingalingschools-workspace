@@ -1,6 +1,28 @@
-# Current Task — updated 2026-12-14 21:02 SAST
+# Current Task — updated 2026-12-15 00:57 SAST
 
-## Status: 🔴 OUTAGE JUST ENDED — 81h11m down (reboot Dec 11 11:46 → login Dec 14 20:57; user LaunchAgents need GUI login) · services restored 20:57:34: 8/8 ports 200, 9/9 hosts 200, watchdog OK 64.11 CNY, enrol ok · backups missed Dec 12–14 · FileVault ON (no auto-login) · auto-update armed (Safari 27.2 only) · 💡 proposed fix: LaunchDaemons — awaiting Mr D
+## Status: 🟢 GREEN — 4h post-recovery · 7/7 active ports 200 · 9/9 hosts 200 · tunnel clean · River Whisperer moved to GitHub Pages (22:58) · 🔴 LaunchDaemon fix + auto-update still awaiting Mr D
+
+### 00:57 SAST (Dec 15) — heartbeat: green; River Whisperer decommissioned locally at 22:58, site now on GitHub Pages
+- **Ports 7/7 active → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 9/9 → 200**. **No :8080** — see below.
+- **🆕 River Whisperer:** cloudflared-riverwhisperer exited `20:58:23Z`; its server + tunnel plists were **removed** (22→20 plists, 21→19 loaded), node :8080 down. Site now served by **GitHub Pages** behind Cloudflare (`x-github-request-id`, last-modified 19:21:39 GMT): `/`, `/calendar.html`, `/schedule.html` all 200; static, no API calls (bookings → WhatsApp). Not my change — flagged to Mr D (assume intended; no restore done).
+- **Tunnel:** 0 errish today (7 procs); last real line = riverwhisperer 20:58:23Z (the shutdown).
+- **Watchdog ok** 00:57:51 — balance 200, cny −0.37, **best_cny_equiv 63.19**, inference 200, gateway 200. Site monitor OK 00:50.
+- **Spend:** 63.33 (21:47) → 63.26 (22:37) → 63.19 (23:37), flat after → −0.14/3h10m ≈ 0.044/h ≈ **1.06 CNY/day → ~60 days runway**.
+- **Enrol** ok 00:59 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **Traffic:** 0 site_hits today; last hit Dec 11 (outage Dec 11–14).
+- **Host:** uptime 3d 13:13; load 2.56/2.23/2.06; disk 40% (24Gi free); AC; GW RSS 421MB; 0 failed jobs; FileVault On. Backup latest `2026-12-14_21-01`; **02:00 run pending → verify next heartbeat**.
+- **🔴 Auto-update armed:** install=1, download=1; queue now **macOS Tahoe 26.7.4 (3.1GB, restart) + Safari 27.2**. LaunchDaemons migration (sudo) still open.
+- **Next (02:5x):** confirm `2026-12-15_02-00` backup, spend rate, tunnel clean.
+
+### 22:57 SAST (Dec 14) — heartbeat: 2h post-recovery, stable
+- Ports 8/8 200; hosts 9/9 200; tunnel 0 errish today (last real errish 2026-12-10T22:09:06Z).
+- Watchdog ok 22:57:34 — balance 200, cny −0.37, **best_cny_equiv 63.26**, inference 200, gateway 200. Site monitor OK 22:50.
+- **Spend:** 64.11 (21:00) → 63.33 (21:47) → 63.26 (22:37) — −0.78 startup catch-up burst, then −0.07/50min (~2.0 CNY/day → ~31 days runway). No runaway job.
+- Enrol ok — 106 cols / 2 subs / 0 pending.
+- Host: uptime 3d 11:12, load 2.65/2.21/2.03 (settled), disk 39% (24Gi free), AC, 21/22 plists loaded, 0 launchd failures, FileVault On.
+- **Open for Mr D:** LaunchDaemons migration (sudo), auto-update still armed (Safari 27.2), Ethernet en0.
+
+## Previous entries (newest first)
 
 ### 20:57 SAST (Dec 14) — 🔴 HEARTBEAT AFTER 81h11m TOTAL OUTAGE — Mac rebooted to FileVault login screen, nobody logged in
 - **What happened:** Mac **rebooted Fri Dec 11 11:46 SAST** (clean restart — no panic/reset diag; last heartbeat 10:48, last watchdog 11:43:37). It sat at the **login screen until Mon Dec 14 20:57** (= 81h11m). All 8 tunnels, dashboard-api, enrol, website, gateway are **user LaunchAgents → they only start at GUI login** → every service down the entire weekend.
@@ -11,8 +33,6 @@
 - **Host:** disk 36% (29Gi free); AC; en1 active 192.168.31.193, **en0 still inactive**; load 176→47→settling; GW RSS ~408MB (boot reading); 22 plists / 21 loaded (storefront not loaded, as before); **backups missed Dec 12–14** (last 2026-12-11_02-00; next 02:00 tonight).
 - **OS:** still macOS 26.6.2; queued macOS 27.2.1 + Tahoe 26.7.3 **gone** after reboot — only **Safari 27.2** left. Auto-update still armed (install=1, download=1). FileVault **On** → auto-login impossible.
 - **🔧 THE FIX (needs Mr D OK, sudo):** move critical services (8× cloudflared, dashboard-api, enrol, website/site-server, gateway) from user LaunchAgents to **system LaunchDaemons** → start at boot with no login. Then verify 8 ports + 9 hosts.
-
-## Previous entries (newest first)
 
 ### 10:48 SAST (Dec 11) — heartbeat: green ops, spend rate confirmed elevated (runway corrected), traffic silence confirmed real
 - **Tunnel: 10h39m clean.** `heartbeat-tunnels.sh` → **today total errish 0** in all 8 logs. Last real errish anywhere: riverwhisperer **2026-12-10T22:09:06Z** (=00:09 SAST) context-canceled single request; tracking/ngkerk 22:03:08Z self-restart. **Named log FRESH:** `cloudflared-named.log` mtime **Dec 11 09:33**, 579377 bytes (was 579278 @08:00) ⇒ writing normally, no stale-inode repeat.
