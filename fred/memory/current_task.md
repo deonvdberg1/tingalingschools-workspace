@@ -1,6 +1,173 @@
-# Current Task — updated 2026-12-15 00:57 SAST
+# Current Task — updated 2026-12-16 00:58 SAST
 
-## Status: 🟢 GREEN — 4h post-recovery · 7/7 active ports 200 · 9/9 hosts 200 · tunnel clean · River Whisperer moved to GitHub Pages (22:58) · 🔴 LaunchDaemon fix + auto-update still awaiting Mr D
+## Status: 🟢 GREEN — ports 7/7 · hosts 10/10 · watchdog ok · backup ✅ · 0 errish today; only a single DNS-resolver timeout line on tracking (23:03, no conn drop) · 🔴 LaunchDaemon fix + auto-update still awaiting Mr D
+
+### 00:58 SAST (Dec 16) — heartbeat: all green; new day, tunnel clean; one DNS resolver timeout on tracking at 23:03 (no reconnect); spend 1.79 CNY/day (~34 days runway)
+- **Ports 7/7 → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 10/10 → 200** (0.10–0.22s).
+- **Tunnel:** scanner shows **today 0 errish**, and yesterday closed with **0 further errish after 21:03:07Z** (3h54m quiet). One new line at **23:03 SAST** on **tracking** only: `ERR Failed to refresh DNS local resolver lookup region1.v2.argotunnel.com: i/o timeout` — **no** `Connection terminated`, no re-registration, tracking still serving (port 8099 & all hosts 200) → harmless resolver refresh hiccup. Earlier events stand: 19:07 tingaling (1s), 19:29 files/fred/enrol/tracking edge resets (1–15s), 22:02 DHCP lease renewal **clean**.
+- **Log liveness:** tracking 23:03, enrol/files/fred 21:30, named 21:07, main/ngkerk 20:57 → all fresh enough (log only writes on events). 7 cloudflared procs.
+- **Watchdog ok** 00:51 — balance 200, cny −0.37, **best_cny_equiv 61.41**, inference 200, gateway 200, alerted_at 0. Site monitor OK 00:50 (index-sEmt_7y6.js); 0 failed LaunchAgents (20 plists / 19 loaded).
+- **Spend:** 61.49 (22:51) → **61.41 (00:51)** = −0.08/2h ⇒ 0.96 CNY/day window; day blended 63.19 (Dec 15 00:57) → 61.41 (Dec 16 00:51) = −1.78/23h54m ⇒ 0.074/h ≈ **1.79 CNY/day → ~34 days runway**.
+- **Enrol** ok 00:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **Backup** `2026-12-15_02-00` latest (next run 02:00 today). **Traffic:** 0 site_hits today (last Dec 11).
+- **Host:** uptime 4d 13:12; load 2.59/2.34/2.25; disk 31% (35Gi free); AC; FileVault On.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — the 81h-outage fix; auto-update armed (install=1, download=1), queue macOS 27.3 (11.5GB, restart) + Tahoe 26.7.4 (3.1GB, restart) + Safari 27.3. No restart yet (uptime 4d13h). Cloudflared 2026.5.2 vs latest 2026.12.0 (maintenance task).
+- **Next (01:58):** ports/hosts, confirm 0 errish, spend trend, watchdog; check 02:00 backup ran.
+
+## Status: 🟢 GREEN — ports 7/7 · hosts 10/10 · watchdog ok · backup ✅ · ✅ 22:02 DHCP renewal passed clean (0 errish 3h28m) · 2 small self-healed edge resets (19:07 tingaling, 19:29 files/fred/enrol/tracking) · 🔴 LaunchDaemon fix + auto-update still awaiting Mr D
+
+### 22:58 SAST (Dec 15) — heartbeat: all green; DHCP lease renewal passed with NO blip; tunnel quiet 3h28m; spend 1.86 CNY/day (~33 days runway)
+- **Ports 7/7 → 200**; **hosts 10/10 → 200** (0.11–0.38s).
+- **Tunnel:** 572 errish today (was 549) = +23. **(a) 19:07:18Z (21:07 SAST)** — tingaling connIndex=0 only, `timeout: no recent network activity`, re-registered in **1s**. **(b) 19:29:57–19:29:59Z (21:29–21:30 SAST)** — single conn each on files(c3)/fred(c1)/enrol(c0)/tracking(c2), `Application error 0x0 (remote)` = edge-side reset; re-registered **3s (enrol) / 1s (tracking) / 9s (fred) / 15s (files)**; main/tingaling/ngkerk untouched; other conns stayed up → no visible outage. **0 errish since 19:29:59Z (3h28m).**
+- **✅ 22:02 DHCP lease renewal:** passed with **no errish / no blip** (lease_time 43200, yiaddr 192.168.31.193, server .1; lease renewed silently this time). Log mtimes 22:5x → live.
+- **Watchdog ok** 22:51 — balance 200, cny −0.37, **best_cny_equiv 61.49**, inference 200, gateway 200, alerted_at 0. Site monitor OK 22:50. 19 autoeffortless LaunchAgents loaded.
+- **Spend:** 61.56 (20:51) → **61.49 (22:51)** = −0.07/2h ⇒ 0.84 CNY/day window; day blended 63.19 (00:57) → 61.49 (22:51) = −1.70/21h54m ⇒ 0.078/h ≈ **1.86 CNY/day → ~33 days runway**.
+- **Enrol** ok 22:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **Backup** `2026-12-15_02-00` latest. **Traffic:** 0 site_hits today (last Dec 11).
+- **Host:** uptime 4d 11:12; load 2.12/1.83/1.80; disk 31% (35Gi free); AC; FileVault On.
+- **Note:** cloudflared **2026.5.2** vs latest **2026.12.0** (outdated warning in all 7 logs since 18:57Z) — maintenance task, not urgent.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — the 81h-outage fix; auto-update armed (install=1, download=1), queue macOS 27.3 (11.5GB, restart) + Tahoe 26.7.4 (3.1GB, restart) + Safari 27.3. No restart yet (uptime 4d11h).
+- **Next (23:58):** ports/hosts, confirm 0 errish since 19:29:59Z, spend trend, watchdog.
+
+## Status: 🟢 GREEN — ports 7/7 · hosts 10/10 · watchdog ok · backup ✅ · ⚠️ busier tunnel night: 13s stall 19:47 + edge resets 20:33–20:42, all self-healed · 🔴 LaunchDaemon fix + auto-update still awaiting Mr D
+
+### 20:58 SAST (Dec 15) — heartbeat: all green; tunnel event at 19:47 (13s, all conns) + edge resets to 20:42; spend ~1.97 CNY/day (~31 days runway)
+- **Ports 7/7 → 200**; **hosts 10/10 → 200** (0.07–0.22s).
+- **Tunnel:** 549 errish today (was 376) = 173 new. Three clusters: **(a) 17:47:10–17:47:43Z (19:47 SAST)** — all 4 conns × all 7 tunnels dropped with `timeout: no recent network activity` → 13–20s stall, re-registered by 17:47:43Z (local-side stall, not edge; not DHCP — lease renewed 10:02, next ~22:02). **(b) 17:57:45Z** main connIndex=0 single reset, re-registered immediately. **(c) 18:33–18:42Z (20:33–20:42 SAST)** staggered single-conn `0x0 (remote)` edge resets (fred 18:33→18:33:56, 18:35→18:35:03; enrol/named/ngkerk 18:33→18:33:48–34:01; files 18:42→18:42:34), all other conns up. **0 errish since 18:42:29Z** (~26 min). Log mtimes 20:57 → live.
+- **🆕 cloudflared outdated warning at 18:57:50Z in all 7 logs:** running **2026.5.2**, latest **2026.12.0**. Not breaking anything; upgrade (brew) is a separate maintenance task — not done tonight.
+- **Watchdog ok** 20:51 — balance 200, cny −0.37, **best_cny_equiv 61.56**, gateway 200, alerted_at 0. Site monitor OK 20:50 (index-sEmt_7y6.js); healthcheck OK 20:44.
+- **Spend:** 61.63 (18:50 → flat to 20:00) → **61.56 (20:10 → flat to 20:51)** = −0.07/2h01m ⇒ 0.84 CNY/day window; day blended 63.19 (00:57) → 61.56 = −1.63/19h54m ⇒ 0.082/h ≈ **1.97 CNY/day → ~31 days runway**.
+- **Enrol** ok 20:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **Backup** `2026-12-15_02-00` latest. **Traffic:** 0 site_hits today (last Dec 11).
+- **Host:** uptime 4d 09:12; load 1.72/1.86/1.89; disk 31% (36Gi free); AC; en1 192.168.31.193 active; 20 plists (19 loaded; storefront superseded by website on :8092, PID 6247); FileVault On.
+- **Watch tonight:** ~22:02 DHCP lease renewal (lease 12h from 10:02:58) — may repeat the ~90s blip; self-healed each time so far.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — the 81h-outage fix; auto-update armed (install=1, download=1), queue macOS 27.3 (11.5GB, restart) + Tahoe 26.7.4 (3.1GB, restart) + Safari 27.3. No restart yet (uptime 4d9h).
+- **Next (21:58 + post-22:02 check):** ports/hosts, confirm 0 errish since 18:42, spend trend, watchdog, verify 22:02 lease + tunnel recovery.
+
+## Status: 🟢 GREEN — ports 7/7 · hosts 10/10 · watchdog ok · backup ✅ · ⚠️ 2 edge QUIC reset bursts (17:35, 17:41) self-healed · 🔴 LaunchDaemon fix + auto-update still awaiting Mr D
+
+### 18:58 SAST (Dec 15) — heartbeat: all green; edge QUIC resets at 17:35/17:41 self-healed in seconds; spend 2.09 CNY/day (~29 days runway)
+- **Ports 7/7 → 200**; **hosts 10/10 → 200** (0.12–0.47s).
+- **Tunnel:** 376 errish today (up from 316) = 60 new across all 7 tunnels. Two bursts of `failed to accept QUIC stream: Application error 0x0 (remote)` (edge-side, 1 conn per tunnel each): **15:35:46Z** and **15:40:56–15:41:33Z**. Re-registered in 2–25s (e.g. fred 17s, files 5s, enrol 2s, tracking 2s, main 9s+18s, named 1–12s). Other conns stayed up → no visible outage. 0 errish since 15:41:33Z (3h16m). No local network error this time (unlike the 10:02 DHCP blip) → Cloudflare edge resets, not ours.
+- **Watchdog ok** 18:50 — balance 200, cny −0.37, **best_cny_equiv 61.63**, gateway 200, alerted_at 0. Site monitor OK 18:50; healthcheck OK 18:44; 0 failed LaunchAgents.
+- **Spend:** 61.70 (16:50) → **61.63 (18:50)** = −0.07/2h ⇒ 0.84 CNY/day window; day blended 63.19 (00:57) → 61.63 = −1.56/17h53m ⇒ 0.087/h ≈ **2.09 CNY/day → ~29 days runway**.
+- **Enrol** ok 18:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **Backup** `2026-12-15_02-00` latest. **Traffic:** 0 site_hits today (last Dec 11).
+- **Host:** uptime 4d 07:12; load 1.90/1.91/1.97; disk 30% (37Gi free); AC; 20 plists / 19 loaded; FileVault On.
+- **Watch tonight:** ~22:02 DHCP lease renewal (LeaseStart 10:02:58) — may repeat the ~90s tunnel blip; self-healed twice so far.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — the 81h-outage fix; auto-update armed (install=1, download=1), queue macOS 27.3 (11.5GB, restart) + Tahoe 26.7.4 (3.1GB, restart) + Safari 27.3. No restart yet (uptime 4d).
+- **Next (20:58):** ports/hosts, confirm 0 errish since 15:41, spend trend, watchdog, watch 22:02 lease.
+
+## Status: 🟢 GREEN — ports 7/7 · hosts 10/10 · 0 errish since 12:33Z (2h24m) · watchdog ok · backup ✅ · 🔴 LaunchDaemon fix + auto-update still awaiting Mr D
+
+### 16:58 SAST (Dec 15) — heartbeat: all green; tunnels quiet 2h24m; balance flat since 16:00; spend ~2.3 CNY/day (~27 days runway)
+- **Ports 7/7 → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 10/10 → 200** (autoeffortless 0.19s · app 0.17s · enrol 0.10s · fred 0.18s · files 0.18s · ngkerk 0.12s · whatsapp 0.17s · store 0.17s · snowman 0.18s · tingalingschools 0.15s).
+- **Tunnel:** 316 errish today, unchanged since **12:33:39Z** (14:33 SAST edge QUIC reset) → **0 errish for 2h24m**. Log mtimes: 5× main-side 10:03, named+ngkerk 14:33 → all live (not stale).
+- **Watchdog ok** 16:50 — balance 200, cny −0.37, **best_cny_equiv 61.70**, inference 200, gateway 200, alerted_at 0. Site monitor OK 16:50 (index-sEmt_7y6.js). Healthcheck ok 16:58. 0 failed LaunchAgents.
+- **Spend:** 61.91 (14:50) → **61.70 (16:00)** then **flat 16:00–16:50** (5 checks) ⇒ −0.21/2h10m ⇒ 0.097/h ≈ **2.3 CNY/day**; day blended 63.19 (00:57) → 61.70 (16:50) = −1.49/15h53m ⇒ 0.094/h ≈ **2.25 CNY/day → ~27 days runway**. Note: balance appears to settle in steps, so single 1h flats are normal.
+- **Enrol** ok 16:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **Backup** `2026-12-15_02-00` latest. **Traffic:** 0 site_hits today (last Dec 11).
+- **Host:** uptime 4d 05:12; load 2.42/2.07/1.96; disk 37Gi free (30% on /); AC; 20 plists / 19 loaded; FileVault On.
+- **Watch tonight:** ~22:02 DHCP lease renewal (LeaseStart 10:02:58) — may repeat the ~90s tunnel blip; self-healed both times so far.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — the 81h-outage fix; auto-update armed (install=1, download=1), queue macOS 27.3 (11.5GB, restart) + Tahoe 26.7.4 (3.1GB, restart) + Safari 27.3. No restart yet (uptime 4d).
+- **Next (17:58):** ports/hosts, confirm 0 errish since 12:33, spend trend, watchdog, watch 22:02 lease.
+
+### 14:58 SAST (Dec 15) — heartbeat: all green; brief edge QUIC reset 14:33 self-healed; spend 2.2 CNY/day (~28 days runway)
+- **Ports 7/7 → 200**; **hosts 10/10 → 200** (autoeffortless, app, enrol, fred, files, ngkerk, whatsapp, store, snowman, tingalingschools; theriverwhisperer 000 = decommissioned).
+- **Tunnel:** 316 errish today = 307 (10:02 DHCP blip) + **9 new at 12:33:37Z on `tingaling` + `ngkerk` only** — `failed to accept QUIC stream: Application error 0x0 (remote)` (edge-side reset, one conn each). Re-registered **1s (ngkerk) / 16s (tingaling)**; other conns stayed up → no visible outage. **0 errish since 12:33:39Z.** Log mtimes 14:33 → live.
+- **Watchdog ok** 14:50 — balance 200, cny −0.37, **best_cny_equiv 61.91**, inference 200, gateway 200, alerted_at 0. Site monitor OK 14:50 (index-sEmt_7y6.js). 0 failed LaunchAgents.
+- **Spend:** 62.05 (12:49) → **61.91 (14:50)** = −0.14/2h01m ⇒ 1.66 CNY/day; day blended 63.19 (00:57) → 61.91 = −1.28/13h53m ⇒ 0.092/h ≈ **2.21 CNY/day → ~28 days runway**.
+- **Enrol** ok 14:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **Backup** `2026-12-15_02-00` latest. Traffic: 0 site_hits today (last hit Dec 11).
+- **Host:** uptime 4d 03:12; load 1.99/1.92/1.89; disk 49% (16Gi free); AC; 20 plists / 19 loaded; FileVault On.
+- **Watch tonight:** ~22:02 DHCP lease renewal (LeaseStart 10:02:58) — may repeat the ~90s tunnel blip; self-healed last time.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — the 81h-outage fix; auto-update armed (install=1, download=1), queue macOS 27.3 (11.5GB, restart) + Tahoe 26.7.4 (3.1GB, restart) + Safari 27.3.
+- **Next (15:58):** ports/hosts, confirm 0 errish, spend trend, watchdog, watch 22:02 lease.
+
+### 12:58 SAST (Dec 15) — heartbeat: all green; tunnels quiet since 10:03; spend 2.3 CNY/day (~27 days runway)
+- **Ports 7/7 → 200**; **hosts 9/9 → 200** (autoeffortless 0.22s · app 0.11s · enrol 0.13s · fred 0.10s · files 0.11s · ngkerk 0.19s · whatsapp 0.09s · store 0.10s · snowman 0.18s · tingalingschools 0.07s · theriverwhisperer 0.46s). Note: `ngkerk.org` is NOT ours (parked, cert mismatch) — our host is `ngkerk.autoeffortless.com`.
+- **Tunnel clean:** 307 errish today are ALL from the 10:02–10:03:33 DHCP blip; **0 errish after 08:03:33Z** in all 7 logs. Last real errish = `2026-12-15T08:03:02Z` (fred). 7 cloudflared procs (riverwhisperer decommissioned).
+- **Watchdog ok** 12:49 — balance 200, cny −0.37, **best_cny_equiv 62.05**, inference 200, gateway 200, alerted_at 0. Site monitor OK 12:50 (index-sEmt_7y6.js). Healthcheck OK 12:43.
+- **Spend:** 62.20 (10:49) → **62.05 (12:49)** = −0.15/2h ⇒ 0.075/h ≈ **1.80 CNY/day**; day blended 63.19 (00:57) → 62.05 = −1.14/11h52m ⇒ 0.096/h ≈ **2.31 CNY/day → ~27 days runway**.
+- **Enrol** ok 12:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **Backup** `2026-12-15_02-00` latest; skip-exists guard working.
+- **Host:** uptime 4d 01:12; load 1.81/1.86/1.97; disk 47% (18Gi free); AC; 20 plists / 19 loaded; FileVault On.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — the 81h-outage fix; **auto-update armed** (install=1, download=1), queue macOS 27.3 (11.5GB, restart) + Tahoe 26.7.4 (3.1GB, restart) + Safari 27.3.
+- **Watch tonight:** ~22:02 DHCP lease renewal — may repeat the ~90s tunnel blip (self-healing last time).
+- **Next (13:5x):** ports/hosts, confirm 0 errish, spend trend, watchdog, watch 22:02 lease.
+
+### 10:58 SAST (Dec 15) — heartbeat: green; 90s network blip at 10:02 self-healed (DHCP lease renewal); spend ~2.4 CNY/day
+- **Ports 7/7 → 200**; **hosts 9/9 → 200** (all re-checked after the blip).
+- **⚠️ Tunnel blip 10:02:00–10:03:31 SAST** (08:02–08:03:31Z): all 7 tunnels dropped QUIC (`sendmsg: network is unreachable` + local DNS `[::1]:53` refused) → 307 errish lines today across the 7 logs, then **all re-registered by 10:03:31**. **Cause: en1 DHCP lease renewed 10:02:58** (`LeaseStartTime 12/15 10:02:58`, same IP 192.168.31.193, lease 12h). Self-healed, no restart needed; 0 errish since. **Watch ~22:02 for a repeat.** riverwhisperer still 0.
+- **Watchdog ok** 10:49 — balance 200, cny −0.37, **best_cny_equiv 62.20**, inference 200, gateway 200, alerted_at 0. Site monitor OK 10:50 (index-sEmt_7y6.js).
+- **Spend:** 62.41 (08:49) → **62.20 (10:49)** = −0.21/2h ⇒ 0.105/h ≈ **2.52 CNY/day**. Day blended 63.19 (00:57) → 62.20 = −0.99/9h52m ⇒ 0.100/h ≈ **2.41 CNY/day → ~25.8 days runway**.
+- **Enrol** ok 10:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **Backup** `2026-12-15_02-00` latest.
+- **Host:** uptime 3d 23:12; load 2.25/2.10/2.09; disk 46% (18Gi free); AC; 20 plists / 19 loaded; 7 cloudflared procs; FileVault On.
+- **🔴 Auto-update still armed** — `AutomaticallyInstallMacOSUpdates=1`, `AutomaticDownload=1`; queue unchanged: macOS 27.3 (11.5GB, restart) + Tahoe 26.7.4 (3.1GB, restart) + Safari 27.3. **LaunchDaemons migration (sudo) still open — the 81h-outage fix.**
+- **Next (11:5x):** ports/hosts, confirm 0 errish since 10:03, spend trend, watchdog.
+
+### 08:58 SAST (Dec 15) — heartbeat: all green; blended spend 2.4 CNY/day (~26 days runway)
+- **Ports 7/7 → 200**; **hosts 9/9 → 200**.
+- **Tunnel:** 0 errish today (8 logs); last real errish remains riverwhisperer 2026-12-14T20:58:23Z (decommission).
+- **Watchdog ok** 08:49 — balance 200, cny −0.37, **best_cny_equiv 62.41**, gateway 200, alerted_at 0. Site monitor OK 08:50; healthcheck OK 08:43.
+- **Spend:** 63.19 (00:57) → 62.55 (07:58) → **62.41 (08:49)** = −0.78 / 7h52m ⇒ 0.099/h ≈ **2.38 CNY/day → ~26 days runway**. Overnight window was ~1.4/day; variance is heartbeat/inference count per hour. Watch the daily average, not single windows.
+- **Enrol** ok 08:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **Backup** `2026-12-15_02-00` latest (skip-exists guard working).
+- **Host:** uptime 3d 21:12; load 1.90/1.89/1.86; disk 45% (20Gi free); AC; 20 plists / 19 loaded; FileVault On.
+- **🔴 Auto-update still armed** — queue: macOS 27.3 (11.5GB, restart) + Tahoe 26.7.4 (3.1GB, restart) + Safari 27.3. **LaunchDaemons migration (sudo) still open — the 81h-outage fix.**
+- **Next (09:5x):** ports/hosts, tunnel clean, spend trend vs 2.4/day, watchdog.
+
+
+
+## Status: 🟢 GREEN — ports 7/7 · hosts 9/9 · tunnel 0 errish · watchdog ok · backup ✅ · 🔴 LaunchDaemon fix + auto-update still awaiting Mr D
+
+### 08:00 SAST (Dec 15) — heartbeat: all green; spend ~1.4 CNY/day; updates unchanged
+- **Ports 7/7 → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 9/9 → 200** (0.10–0.38s).
+- **Tunnel:** 0 errish today across all 8 logs; last real errish riverwhisperer 2026-12-14T20:58:23Z.
+- **Watchdog ok** 07:58:57 — balance 200, cny −0.37, **best_cny_equiv 62.55**, inference 200, gateway 200, alerted_at 0. Site monitor OK 08:00:09 (bundle index-sEmt_7y6.js).
+- **Spend:** 62.62 (06:48) → **62.55 (07:58)** = −0.07/1h10m ⇒ ⌀0.06/h ≈ **1.44 CNY/day → ~43 days runway** (4h window earlier 2.16/day; blended ≈1.8/day → ~35 days).
+- **Enrol** ok 08:00 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **Backup** `2026-12-15_02-00` latest.
+- **Host:** uptime 3d 20:14; load 2.32/2.31/2.14; disk 44% (20Gi free); AC; 20 plists / 19 loaded; 0 failed jobs; FileVault On.
+- **Traffic:** 0 site_hits today (last hit Dec 11).
+- **🔴 Auto-update still armed** — queue: macOS 27.3 (11.5GB, restart) + Tahoe 26.7.4 (3.1GB, restart) + Safari 27.3. **LaunchDaemons migration (sudo) still open — the 81h-outage fix.**
+- **Next (09:5x):** ports/hosts, tunnel clean, spend trend, watchdog.
+
+### 06:57 SAST (Dec 15) — heartbeat: all green; spend slightly up (~2.2 CNY/day, ~29 days runway); updates unchanged
+- **Ports 7/7 → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 9/9 → 200** (ngkerk gave one transient 000, then 3/3 200 in 0.08–0.11s; files/tracking/app/store/snowman all 200).
+- **Tunnel:** 0 errish today across cloudflared logs; 8 cloudflared procs.
+- **Watchdog ok** 06:48:44 — balance 200, cny −0.37, **best_cny_equiv 62.62**, inference 200, gateway 200, alerted_at 0. Site monitor OK 06:50 (bundle index-sEmt_7y6.js).
+- **Spend:** 62.98 (02:48) → 62.83 (04:48) → **62.62 (06:48)** = −0.36 / 4h ⇒ 0.09/h ≈ **2.16 CNY/day → ~29 days runway**. Up from 1.7 — extra heartbeat/probe runs; watch if it keeps climbing.
+- **Enrol** ok 06:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **Backup** `2026-12-15_02-00` present; later invocations correctly skipped.
+- **Host:** uptime 3d 19:12; load 2.20/2.07/2.03; disk 44% (20Gi free); AC; FileVault On.
+- **🔴 Auto-update still armed** — queue unchanged: macOS 27.3 (11.5GB, restart) + Tahoe 26.7.4 (3.1GB, restart) + Safari 27.3. LaunchDaemons migration (sudo) still open — the 81h-outage fix.
+- **Next (07:5x):** ports/hosts, tunnel clean, spend rate trend, watchdog.
+
+### 04:57 SAST (Dec 15) — heartbeat: all green, spend ~1.7 CNY/day, auto-update queue grew (macOS 27.3)
+- **Ports 7/7 → 200**; **hosts 9/9 → 200** (enrol.autoeffortless.com gave two transient 000s on a burst, then 5/5 200 in 0.07–0.17s).
+- **Tunnel:** 0 errish today across all 5 cloudflared logs; last real error still 2026-12-10. 7 procs.
+- **Watchdog ok** 04:48:25 — balance 200, cny −0.37, **best_cny_equiv 62.83**, inference 200, gateway 200. Site monitor OK 04:50; healthcheck OK 04:43.
+- **Spend:** 62.98 (02:48) → 62.83 (~03:00, heartbeat charge) → **flat to 04:48**. Overnight 63.26 (22:37) → 62.83 = −0.43 / 6h11m ⇒ 0.0695/h ≈ **1.7 CNY/day → ~37 days runway**.
+- **Enrol** ok 04:57 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **Backup** `2026-12-15_02-00` + git `f8c6ee5` confirmed; second run skipped (guard).
+- **Host:** uptime 3d 17:12; load 2.39/2.15/2.05; disk 44% (20Gi free); AC; 20 plists / 19 loaded; FileVault On.
+- **Traffic:** 0 site_hits today; last hit Dec 11 (1).
+- **🔴 Auto-update still armed** — queue now **macOS 27.3 (11.5GB, restart) + Tahoe 26.7.4 (3.1GB, restart) + Safari 27.3**. LaunchDaemons migration (sudo) still open — the 81h-outage fix.
+- **Next (06:5x):** ports/hosts, tunnel clean, spend, watchdog, auto-update.
+
+### 02:57 SAST (Dec 15) — heartbeat: all green, 02:00 backup confirmed, spend steady ~1.6 CNY/day
+- **Ports 7/7 → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 9/9 → 200**.
+- **Tunnel:** 0 errish today (all logs); last real line still riverwhisperer 2026-12-14T20:58:23Z (the decommission). 7 cloudflared procs.
+- **Watchdog ok** 02:48:07 — balance 200, cny −0.37, **best_cny_equiv 62.98**, inference 200, gateway 200, alerted_at 0. Site monitor OK 02:50 (bundle index-sEmt_7y6.js, render clean).
+- **✅ Backup 02:00:** snapshot `backups/2026-12-15_02-00` created 02:00:01 (full copy) + git push commit `f8c6ee5` "Fred auto-backup 2026-12-15 02:00:00 SAST". Second invocation correctly skipped (idempotency guard).
+- **Spend:** 63.19 (00:57) → 62.98 (01:07, one heartbeat charge) → **flat to 02:48**. Overnight 63.26 (22:37) → 62.98 (02:48) = −0.28 / 4h11m ≈ 0.067/h ≈ **1.6 CNY/day → ~39 days runway**.
+- **Enrol** ok 02:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **Host:** uptime 3d 15:12; load 1.98/2.05/2.04; disk 43% (21Gi free); AC; TM snapshots current (01:13, 02:13); 20 plists / 19 loaded; FileVault On.
+- **Traffic:** 0 site_hits today (last hit Dec 11).
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — the fix for the 81h weekend outage; auto-update armed (macOS Tahoe 26.7.4 3.1GB restart + Safari 27.2). Unchanged.
+- **Next (03:5x / 04:5x heartbeat):** ports/hosts, tunnel clean, spend rate, watchdog.
 
 ### 00:57 SAST (Dec 15) — heartbeat: green; River Whisperer decommissioned locally at 22:58, site now on GitHub Pages
 - **Ports 7/7 active → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 9/9 → 200**. **No :8080** — see below.
