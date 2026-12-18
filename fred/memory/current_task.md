@@ -1,4 +1,179 @@
-# Current Task — updated 2026-12-17 00:58 SAST
+# Current Task — updated 2026-12-18 00:58 SAST
+
+## Status: 🟢 GREEN — ports 7/7 · hosts 11/11 · watchdog ok · ⚠️ 2 overnight tunnel waves (23:47 + 00:37, self-healed in 8–19s; 67 errish today, local router-DNS timeouts) · backup 2026-12-17_02-00 ✅ · 00:58 · 📊 0 site hits today · 🔴 LaunchDaemon fix + auto-update + Ethernet/DNS awaiting Mr D
+
+### 00:58 SAST (Dec 18) — heartbeat: all green; two overnight tunnel waves self-healed; 67 errish today
+- **Ports 7/7 → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 11/11 → 200** (0.07–0.60s; theriverwhisperer.co.za via GitHub Pages, expected).
+- **Tunnel:** two waves since 22:58 — **(a) 23:47 SAST (21:47:22–23Z)** all 7 tunnels / all 4 connIndex: `timeout: no recent network activity` + 7× `Failed to refresh protocol: lookup protocol-v2.argotunnel.com on 192.168.31.1:53: i/o timeout` (local router DNS did not answer) → re-registered 21:47:41–42Z (~19s); **Dec 17 closed at 280** (was 133 at 22:58). **(b) 00:37 SAST (22:37:45–49Z)** all 7 tunnels, connIndex 1/3 (+main c0): same QUIC timeout → re-registered 22:37:48–22:38:01Z (1–14s). **67 errish today**; quiet since 22:38:01Z (~20m). 7 cloudflared procs; log mtimes 00:37–00:38 → live.
+  - ⚠️ The 21:47:33Z `lookup … 192.168.31.1:53 i/o timeout` = local router-DNS stall → evidence for the pending Ethernet + pinned DNS 1.1.1.1 fix.
+- **Watchdog ok** 00:49 — balance 200, cny −0.37, best_cny_equiv **59.28**, inference 200, gateway 200, alerted_at 0. Site monitor OK 00:50; healthcheck OK 00:52.
+- **Spend:** 59.36 (22:49) → 59.28 (00:49) = −0.08/2h; blended 63.19 (Dec 15 00:57) → 59.28 = −3.91/71h52m ⇒ 0.0544/h ≈ **1.31 CNY/day → ~45 days runway**.
+- **Backup** `2026-12-17_02-00` ✅ (today's 02:00 run pending). **Enrol** ok 00:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **📊 Traffic:** 0 site_hits today (Dec 17 closed at 5).
+- **Host:** uptime **6d 13:12**; load 1.53/1.62/1.73; disk 38% (25Gi free); AC; 20 autoeffortless LaunchAgents (19 loaded).
+- **Still on Wi-Fi:** en1 active (192.168.31.193, gw 192.168.31.1); Ethernet en0 inactive.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — 81h-outage fix; auto-update queue (macOS 27.3 + Tahoe 26.7.4 restart + Safari 27.3); Ethernet + pinned DNS 1.1.1.1; cloudflared 2026.5.2 → 2026.12.2.
+- **Next (02:58):** ports/hosts, errish trend (watch further overnight waves), spend, watchdog, backup 02:00.
+
+# Current Task — updated 2026-12-17 22:58 SAST
+
+## Status: 🟢 GREEN — ports 7/7 · hosts 11/11 · watchdog ok · tunnel quiet 8h37m (133 errish today, unchanged since 14:58) · backup 2026-12-17_02-00 ✅ · 22:58 · 📊 5 site hits today (unchanged) · 🔴 LaunchDaemon fix + auto-update + Ethernet/DNS awaiting Mr D
+
+### 22:58 SAST (Dec 17) — heartbeat: all green, tunnel quiet 8h37m; spend 1.32 CNY/day (~45 days)
+- **Ports 7/7 → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 11/11 → 200** (0.07–0.24s; riverwhisperer.co.za via GitHub Pages, expected).
+- **Tunnel:** **133 errish today, unchanged** — last real errish **12:19:59Z** (fred, datagram manager) → **quiet 8h37m** (now 20:57Z). All cloudflared log mtimes 20:57 (periodic outdated-version warning only) → live, no stale-log blindness. Calmest day since Dec 11.
+- **Watchdog ok** 22:49 — balance 200, cny −0.37, best_cny_equiv **59.36**, inference 200, gateway 200, alerted_at 0. Site monitor OK 22:50; healthcheck OK 22:52.
+- **Spend:** 59.43 (20:48) → 59.36 (22:49) = −0.07/2h01m; blended 63.19 (Dec 15 00:57) → 59.36 = −3.83/69h52m ⇒ 0.0548/h ≈ **1.32 CNY/day → ~45 days runway**.
+- **Backup** `2026-12-17_02-00` ✅. **Enrol** ok — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **📊 Traffic:** 5 site_hits today, unchanged since 11:44 (4 Google organic visitor + AhrefsBot).
+- **Host:** uptime **6d 11:12**; load 1.77/1.83/1.83; disk 37% (27Gi free); AC; 20 autoeffortless LaunchAgents.
+- **Still on Wi-Fi:** en1 active (192.168.31.193, gw 192.168.31.1); Ethernet en0 inactive.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — 81h-outage fix; auto-update queue (macOS 27.3 + Tahoe 26.7.4 restart + Safari 27.3); Ethernet + pinned DNS 1.1.1.1; cloudflared 2026.5.2 → 2026.12.2.
+- **Next (00:58):** ports/hosts, errish trend, spend, watchdog, backup.
+
+# Current Task — updated 2026-12-17 20:58 SAST
+
+## Status: 🟢 GREEN — ports 7/7 · hosts 11/11 · watchdog ok · tunnel quiet 6h37m (133 errish today, unchanged since 14:58) · backup 2026-12-17_02-00 ✅ · 20:58 · 📊 5 site hits today (unchanged) · 🔴 LaunchDaemon fix + auto-update + Ethernet/DNS awaiting Mr D
+
+### 20:58 SAST (Dec 17) — heartbeat: all green, tunnel quiet 6h37m; spend 1.33 CNY/day (~45 days)
+- **Ports 7/7 → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 11/11 → 200** (0.07–0.25s; incl. ngkerk.autoeffortless.com + whatsapp; riverwhisperer.co.za via GitHub Pages, expected).
+- **Tunnel:** **133 errish today, unchanged** — last real errish **12:19:59Z** (fred, datagram manager) → **quiet 6h37m** (now 18:57Z). All cloudflared log mtimes 20:57 (only the periodic `version 2026.5.2 outdated` warning) → live, no stale-log blindness.
+- **Watchdog ok** 20:48 — balance 200, cny −0.37, best_cny_equiv **59.43**, inference 200, gateway 200, alerted_at 0. Site monitor OK 20:50; healthcheck OK 20:52.
+- **Spend:** 59.50 (18:48) → 59.43 (20:48) = −0.07/2h; blended 63.19 (Dec 15 00:57) → 59.43 = −3.76/67h51m ⇒ 0.0554/h ≈ **1.33 CNY/day → ~45 days runway**.
+- **Backup** `2026-12-17_02-00` ✅. **Enrol** ok — 2 subs / 0 pending / dryRun=false.
+- **📊 Traffic:** 5 site_hits today, unchanged since 11:44 (4 Google organic visitor + AhrefsBot).
+- **Host:** uptime **6d 9:12**; load 3.02/2.23/1.92; disk 37% (27Gi free); AC; 20 autoeffortless LaunchAgents.
+- **Still on Wi-Fi:** en1; Ethernet en0 inactive.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — 81h-outage fix; auto-update queue (macOS 27.3 + Tahoe 26.7.4 restart + Safari 27.3); Ethernet + pinned DNS 1.1.1.1; cloudflared 2026.5.2 → 2026.12.2.
+- **Next (22:58):** ports/hosts, errish trend, spend, watchdog, backup.
+
+# Current Task — updated 2026-12-17 16:58 SAST
+
+## Status: 🟢 GREEN — ports 7/7 · hosts 10/10 · watchdog ok · tunnel quiet 2h38m (last errish 12:19:59Z, 133 today — calmest day since Dec 11) · backup 2026-12-17_02-00 ✅ · 16:58 · 📊 5 site hits today (unchanged) · 🔴 LaunchDaemon fix + auto-update + Ethernet/DNS awaiting Mr D
+
+### 16:58 SAST (Dec 17) — heartbeat: all green, tunnel fully quiet for 2h38m; spend 1.36 CNY/day (~44 days)
+- **Ports 7/7 → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 10/10 → 200** (www via -L; theriverwhisperer.co.za via GitHub Pages, expected).
+- **Tunnel:** **133 errish today, unchanged since 14:58** — no new waves. Last real errish **12:19:59Z** (fred, datagram manager) → **quiet 2h38m** (as of 14:58Z). All log mtimes today (fred 14:20, main/named 13:44, enrol 13:39, ngkerk 13:38, files 12:54, tracking 10:08) → no stale-log blindness. 133/day ≈ 9.5/h vs Dec 16 673 / Dec 15 580 → calmest day since Dec 11.
+- **Watchdog ok** 16:48 — balance 200, cny −0.37, best_cny_equiv **59.57**, inference 200, gateway 200, alerted_at 0. Site monitor OK 16:50; healthcheck OK 16:51.
+- **Spend:** 59.64 (14:57) → 59.57 (16:48) = −0.07/1h51m; blended 63.19 (Dec 15 00:57) → 59.57 = −3.62/63h51m ⇒ 0.0567/h ≈ **1.36 CNY/day → ~44 days runway**.
+- **Backup** `2026-12-17_02-00` ✅. **Enrol** ok 16:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **📊 Traffic:** 5 site_hits today, unchanged since 11:44 — Google organic visitor (196.15.147.58) on /, /PrePrimary, /, /teacher + AhrefsBot 11:44:14. No new activity in 5h.
+- **Host:** uptime **6d 5:12**; load 2.03/2.00/2.00; disk 37% (27Gi free); AC; 19 autoeffortless LaunchAgents.
+- **Still on Wi-Fi:** en1; Ethernet en0 inactive.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — 81h-outage fix; auto-update queue (macOS 27.3 + Tahoe 26.7.4 restart + Safari 27.3); Ethernet + pinned DNS 1.1.1.1; cloudflared 2026.5.2 vs latest 2026.12.0.
+- **Next (18:58):** ports/hosts, errish trend (watch for evening waves), spend, watchdog, backup.
+
+## Status: 🟢 GREEN — ports 7/7 · hosts 10/10 · watchdog ok · 2 more tunnel QUIC waves 13:38/13:44 + fred 14:19 (auto-healed, quiet 2h38m) · backup 2026-12-17_02-00 ✅ · 14:58 · 📊 5 site hits today (unchanged) · 🔴 LaunchDaemon fix + auto-update + Ethernet/DNS awaiting Mr D
+
+### 14:58 SAST (Dec 17) — heartbeat: all green; two more short reconnect waves, self-healed; errish still below Dec 15–16 rate; spend 1.37 CNY/day (~43 days)
+- **Ports 7/7 → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 10/10 → 200** (www via -L; theriverwhisperer.co.za 200 — GitHub Pages, tunnel decommissioned Dec 14, expected). Note: `theriverwhisperer.com` (not ours) is a parking redirect — check only `.co.za`.
+- **Tunnel:** 133 errish today (100 at 12:58). New: **11:38:52Z** (13:38 SAST — main/enrol/ngkerk/named, connIndex 0–3, 4 each) and **11:44:42Z** (13:44 — main/named), then **12:19:59Z** fred only (datagram manager, connIndex 0, 4). All `Application error 0x0 (remote)` QUIC resets; re-registered in seconds. **Quiet since 12:19:59Z → 2h38m.** Log mtimes all today (fred 14:20, main/named 13:44, enrol 13:39, ngkerk 13:38, files 12:54, tracking 10:08) → no stale-log blindness.
+- **Trend check:** 133 errish by 14:58 ≈ 9.5/h vs Dec 16 673 lines (28/h) and Dec 15 580 — **today is the calmest day since Dec 11**, not an escalation.
+- **Watchdog ok** 14:57 — balance 200, cny −0.37, best_cny_equiv **59.64**, inference 200, gateway 200, alerted_at 0. Site monitor OK 14:50; healthcheck OK 14:51.
+- **Spend:** 59.71 (12:57) → 59.64 (14:57) = −0.07/2h; blended 63.19 (Dec 15 00:57) → 59.64 = −3.55/62h ⇒ 0.0573/h ≈ **1.37 CNY/day → ~43 days runway**.
+- **Backup** `2026-12-17_02-00` ✅. **Enrol** ok 14:57 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **📊 Traffic:** 5 site_hits today, unchanged since 11:44 — Google organic visitor (196.15.147.58) on /, /PrePrimary, /, /teacher + AhrefsBot hit 11:44:14. No new activity.
+- **Host:** uptime **6d 3:12**; load 2.12/2.29/2.25; disk 37% (27Gi free); AC; 19 autoeffortless LaunchAgents.
+- **Still on Wi-Fi:** en1 (gw 192.168.31.1); Ethernet en0 inactive.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — 81h-outage fix; auto-update queue (macOS 27.3 + Tahoe 26.7.4 restart + Safari 27.3); Ethernet + pinned DNS 1.1.1.1; cloudflared 2026.5.2 vs latest 2026.12.0.
+- **Next (16:58):** ports/hosts, errish trend (waves), spend, watchdog, backup.
+
+# Current Task — updated 2026-12-17 12:58 SAST
+
+## Status: 🟢 GREEN — ports 7/7 · hosts 10/10 · watchdog ok · 2nd tunnel QUIC burst 12:47 & 12:54 SAST (single-conn, auto-healed) · backup 2026-12-17_02-00 ✅ · 12:58 · 📊 5 site hits today (4 real Google visitor + 1 Ahrefs bot) · 🔴 LaunchDaemon fix + auto-update + Ethernet/DNS awaiting Mr D
+
+### 12:58 SAST (Dec 17) — heartbeat: all green; second reconnect wave, self-healed; spend 1.39 CNY/day (~43 days)
+- **Ports 7/7 → 200**; **hosts 10/10 → 200** (www via -L; theriverwhisperer 200 via GitHub Pages — tunnel decommissioned Dec 14, expected).
+- **Tunnel:** 100 errish today in 3 waves — 07:58–08:08Z (first), then **10:47:47Z** (main/fred/ngkerk, 4 each) and **10:54:39Z** (main/files, 4 each). All `Application error 0x0 (remote)` QUIC resets on jnb06; re-registered in 1–18s (files 10:54:57). No user impact, all quiet after.
+- **Watchdog ok** 12:57 — cny −0.37, best_cny_equiv **59.71**, inference 200, gateway 200, alerted_at 0. Site monitor ok 12:50; healthcheck ok 12:51.
+- **Spend:** 59.85 (10:57) → 59.71 (12:57) = −0.14/2h; blended 63.19 (Dec 15 00:57) → 59.71 = −3.48/60h ⇒ **1.39 CNY/day → ~43 days runway**.
+- **Backup** `2026-12-17_02-00` ✅. **Enrol** ok 12:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **📊 Traffic:** 5 site_hits today — organic Google visitor 196.15.147.58 (/, /PrePrimary, /, /teacher) + Ahrefs crawler hit 11:44:14 (202.8.40.189, bot).
+- **Host:** uptime **6d 1:12**; load 2.31/2.12/2.05; disk 36% (28Gi free); AC; 19 autoeffortless LaunchAgents.
+- **Still on Wi-Fi:** en1 (gw 192.168.31.1); Ethernet en0 inactive.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — 81h-outage fix; auto-update queue (macOS 27.3 + Tahoe 26.7.4 restart + Safari 27.3); Ethernet + pinned DNS 1.1.1.1; cloudflared 2026.5.2 vs latest 2026.12.0.
+- **Next (14:58):** ports/hosts, errish trend (watch for more QUIC waves), spend, watchdog, backup.
+
+# Current Task — updated 2026-12-17 10:58 SAST
+
+## Status: 🟢 GREEN — ports 7/7 · hosts 9/9 · watchdog ok · tunnel reconnect burst 09:58–10:08 (auto-recovered, quiet 2h49m) · backup 2026-12-17_02-00 ✅ · 10:58 · 📊 4 site hits today (same Google visitor now on /teacher) · 🔴 LaunchDaemon fix + auto-update + Ethernet/DNS awaiting Mr D
+
+### 10:58 SAST (Dec 17) — heartbeat: all green; tunnel QUIC reconnect burst 09:58–10:08Z, auto-healed; visitor returned to /teacher; spend 1.38 CNY/day (~43 days)
+- **Ports 7/7 → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 9/9 → 200** (www via -L; enrol/files/whatsapp/tracking/tingaling/ngkerk/riverwhisperer).
+- **Tunnel:** 52 ERR/WRN today, all in a burst **07:58–08:08Z (09:58–10:08 SAST)**: sequential QUIC resets on `enrol` (14), `files` (14), `fred` (5), `tracking` (19); `main` **0**. Each re-registered in 1–15s (jnb06/dur01). **No errish since 08:08:31Z → quiet ~2h49m.** 7 cloudflared procs; logs mtimes 09:59–10:08. Likely Cloudflare edge recycle / Wi-Fi blip — no action needed.
+- **Watchdog ok** 10:57 — balance 200, cny −0.37, best_cny_equiv **59.85**, inference 200, gateway 200, alerted_at 0. Site monitor OK 10:50 (bundle index-sEmt_7y6.js, render passed). Healthcheck ok 10:50.
+- **Spend:** 59.99 (08:56) → **59.85 (10:57)** = −0.14/2h01m (0.069/h); blended 63.19 (Dec 15 00:57) → 59.85 = −3.34/58h ⇒ 0.0576/h ≈ **1.38 CNY/day → ~43 days runway**.
+- **Backup** `2026-12-17_02-00` ✅. **Enrol** ok 10:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **📊 Traffic:** **4 site_hits today** (client 6, Ting-A-Ling) — same Google organic visitor 196.15.147.58 (Edge/Win): `/` 08:51:49 → `/PrePrimary` 08:52:00 → `/` 08:52:04 → **`/teacher` 10:42:54** (returned 1h50m later, went deeper). Real prospect.
+- **Host:** uptime **5d 23:12**; load 1.70/1.84/1.82; disk 36% (28Gi free); AC; 19 autoeffortless LaunchAgents loaded.
+- **Still on Wi-Fi:** default route **en1 (192.168.31.1 gw)**; Ethernet **en0 inactive** → Ethernet + pinned DNS 1.1.1.1 still open.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — 81h-outage fix; auto-update armed, queue **macOS 27.3 + Tahoe 26.7.4 (restart) + Safari 27.3**; **Ethernet + pinned DNS 1.1.1.1**; cloudflared 2026.5.2 vs latest 2026.12.0.
+- **Next (12:58):** ports/hosts, errish trend post-burst, spend, watchdog, backup check.
+
+# Current Task — updated 2026-12-17 08:58 SAST
+
+## Status: 🟢 GREEN — ports 7/7 · hosts 10/10 · watchdog ok · tunnel 0 errish today (quiet ~12h23m) · backup 2026-12-17_02-00 ✅ · 08:58 · 📊 3 site hits today (Google organic) · 🔴 LaunchDaemon fix + auto-update + Ethernet/DNS awaiting Mr D
+
+### 08:58 SAST (Dec 17) — heartbeat: all green, quiet; spend 1.37 CNY/day (~44 days); first organic visitor since Dec 11
+- **Ports 7/7 → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 10/10 → 200** (www via -L, incl. enrol/files/whatsapp/tracking/tingaling/ngkerk/riverwhisperer).
+- **Tunnel:** **0 errish today** · last real errish **2026-12-16T20:35:21Z** → quiet ~12h23m. 7 cloudflared procs; log mtimes 22:36–22:39 (named log 22:38; still same-day → no stale-log issue).
+- **Watchdog ok** 08:56 — balance 200, cny −0.37, best_cny_equiv **59.99**, inference 200, gateway 200, alerted_at 0.
+- **Spend:** 60.07 (07:56) → **59.99 (08:56)** = −0.08/1h; blended 63.19 (Dec 15 00:57) → 59.99 = −3.20/56h ⇒ 0.0571/h ≈ **1.37 CNY/day → ~44 days runway**.
+- **Backup** `2026-12-17_02-00` ✅. **Enrol** ok 08:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **📊 Traffic:** **3 site_hits today** (first since Dec 11) — organic Google visitor (Edge/Chrome, 196.15.147.58, South Africa): `/` 08:51:49 → `/PrePrimary` 08:52:00 → `/` 08:52:04. Client 6 (Ting-A-Ling) — real prospect, not internal.
+- **Host:** uptime **5d 21:12**; load 2.87/2.12/1.96; disk 36% (28Gi free); AC; 19 autoeffortless LaunchAgents loaded.
+- **Still on Wi-Fi:** default route **en1 (192.168.31.1 gw)**; Ethernet **en0 inactive** → Ethernet + pinned DNS 1.1.1.1 still open.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — 81h-outage fix; auto-update armed, queue confirmed **macOS 27.3 + Tahoe 26.7.4 (restart) + Safari 27.3**; **Ethernet + pinned DNS 1.1.1.1**; cloudflared 2026.5.2 vs latest 2026.12.0.
+- **Next (10:58):** ports/hosts, errish trend, spend, watchdog, backup check.
+
+# Current Task — updated 2026-12-17 08:00 SAST
+
+## Status: 🟢 GREEN — ports 7/7 · hosts 10/10 · watchdog ok · tunnel 0 errish today (quiet ~10h23m) · backup 2026-12-17_02-00 ✅ · 08:00 · 🔴 LaunchDaemon fix + auto-update + Ethernet/DNS awaiting Mr D
+
+### 08:00 SAST (Dec 17) — heartbeat: all green, quiet; 0 errish; spend 1.36 CNY/day (~44 days)
+- **Ports 7/7 → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 10/10 → 200** (www via -L, incl. enrol/files/whatsapp/tracking/tingaling/ngkerk/riverwhisperer).
+- **Tunnel:** **0 errish today** · last real errish **2026-12-16T20:35:21Z** → quiet ~10h23m. 7 cloudflared procs; log mtimes 22:36–22:39 (no new lines = healthy quiet).
+- **Watchdog ok** 07:56 — balance 200, cny −0.37, best_cny_equiv **60.07**, inference 200, gateway 200, alerted_at 0. Site monitor OK 08:00 (bundle index-sEmt_7y6.js, render passed).
+- **Spend:** 60.14 (06:56) → **60.07 (07:56)** = −0.07/1h; blended 63.19 (Dec 15 00:57) → 60.07 = −3.12/55h ⇒ 0.0567/h ≈ **1.36 CNY/day → ~44 days runway**.
+- **Backup** `2026-12-17_02-00` ✅. **Enrol** ok 08:00 — 106 cols / 2 subs / 0 pending / dryRun=false (sheet configured).
+- **Host:** uptime **5d 20:14**; load 2.04/2.09/2.16; disk 37% (27Gi free); AC; 19 autoeffortless LaunchAgents loaded.
+- **Traffic:** 0 site_hits today (last Dec 11, 1 hit).
+- **Still on Wi-Fi:** default route **en1 (192.168.31.1 gw)**; Ethernet **en0 inactive** → Ethernet + pinned DNS 1.1.1.1 still open.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — 81h-outage fix; auto-update armed, queue confirmed **macOS 27.3 + Tahoe 26.7.4 (restart) + Safari 27.3**; **Ethernet + pinned DNS 1.1.1.1**; cloudflared 2026.5.2 vs latest 2026.12.0.
+- **Next (10:58):** ports/hosts, errish trend, spend, watchdog, backup check.
+
+# Current Task — updated 2026-12-17 06:58 SAST
+
+## Status: 🟢 GREEN — ports 7/7 · hosts 10/10 · watchdog ok · tunnel 0 errish today (quiet ~8h22m) · backup 2026-12-17_02-00 ✅ · 06:58 · 🔴 LaunchDaemon fix + auto-update + Ethernet/DNS awaiting Mr D
+
+### 06:58 SAST (Dec 17) — heartbeat: all green, quiet night; 0 errish; spend 1.36 CNY/day (~44 days)
+- **Ports 7/7 → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 10/10 → 200** (www via -L, incl. enrol/files/whatsapp/tracking/tingaling/ngkerk/riverwhisperer).
+- **Tunnel:** **0 errish today** · last real errish **2026-12-16T20:35:21Z** (yesterday's ~3 min all-tunnel stall) → quiet ~8h22m. 7 cloudflared procs; no new log lines (healthy quiet).
+- **Watchdog ok** 06:56 — balance 200, cny −0.37, best_cny_equiv **60.14**, inference 200, gateway 200, alerted_at 0. Site monitor OK 06:50 (bundle index-sEmt_7y6.js, render passed).
+- **Spend:** 60.21 (04:56) → **60.14 (06:56)** = −0.07/2h ⇒ 0.84 CNY/day window; blended 63.19 (Dec 15 00:57) → 60.14 = −3.05/54h ⇒ 0.0565/h ≈ **1.36 CNY/day → ~44 days runway**.
+- **Backup** `2026-12-17_02-00` ✅. **Enrol** ok 06:58 — 106 cols / 2 subs / 0 pending / dryRun=false (sheet configured).
+- **Host:** uptime **5d 19:12**; load 1.95/2.25/2.19; disk 37% (27Gi free); AC; 19 autoeffortless LaunchAgents loaded.
+- **Traffic:** 0 site_hits today (last Dec 11, 1 hit).
+- **Still on Wi-Fi:** default route **en1 (192.168.31.1 gw)**; Ethernet **en0 inactive** → Ethernet + pinned DNS 1.1.1.1 still open.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — 81h-outage fix; auto-update armed, queue confirmed **macOS 27.3 + Tahoe 26.7.4 (restart) + Safari 27.3**; **Ethernet + pinned DNS 1.1.1.1**; cloudflared 2026.5.2 vs latest 2026.12.0.
+- **Next (08:58):** ports/hosts, errish trend, spend, watchdog, backup check.
+
+# Current Task — updated 2026-12-17 02:58 SAST
+
+## Status: 🟢 GREEN — ports 7/7 · hosts 8/8 (+6 tunnel hosts 200) · watchdog ok · tunnel 0 errish today (quiet ~4h22m) · backup 2026-12-17_02-00 ✅ · 02:58 · 🔴 LaunchDaemon fix + auto-update + Ethernet/DNS awaiting Mr D
+
+### 02:58 SAST (Dec 17) — heartbeat: all green, quiet night; 0 errish; spend 1.40 CNY/day (~43 days)
+- **Ports 7/7 → 200** (3000/3001/3015/8091/8092/8099/18789); **hosts 8/8 → 200** (www via -L) + ngkerk.autoeffortless.com, theriverwhisperer.co.za (www), whatsapp., tracking., tingaling. all 200.
+  - ⚠️ Note: `ngkerk.org` is NOT ours (resolves to 41.203.18.177, cert mismatch) — our host is **ngkerk.autoeffortless.com** (200).
+- **Tunnel:** **0 errish today** · last real errish still **2026-12-16T20:35:21Z** (yesterday's ~3 min all-tunnel stall) → quiet ~4h22m. 7 cloudflared procs; log mtimes 22:36–22:38 (no new lines = healthy quiet).
+- **Watchdog ok** 02:55 — balance 200, cny −0.37, best_cny_equiv **60.28**, inference 200, gateway 200, alerted_at 0.
+- **Spend:** 60.35 (00:55) → **60.28 (02:55)** = −0.07/2h ⇒ 0.84 CNY/day window; blended 63.19 (Dec 15 00:57) → 60.28 = −2.91/50h ⇒ 0.0582/h ≈ **1.40 CNY/day → ~43 days runway**.
+- **Backup** `2026-12-17_02-00` ✅ (today's 02:00 run done). **Enrol** ok 02:58 — 106 cols / 2 subs / 0 pending / dryRun=false.
+- **Host:** uptime **5d 15:12**; load 2.41/2.31/2.22; disk 37% (27Gi free); AC; 20 plists / 19 autoeffortless LaunchAgents loaded.
+- **Traffic:** 0 site_hits today (last Dec 11, 1 hit).
+- **Still on Wi-Fi:** default route **en1 (192.168.31.1 gw)**; Ethernet **en0 inactive** → Ethernet + pinned DNS 1.1.1.1 still open.
+- **🔴 Still open for Mr D:** LaunchDaemons migration (sudo) — 81h-outage fix; auto-update armed, queue **macOS 27.3 + Tahoe 26.7.4 + Safari 27.3**; **Ethernet + pinned DNS 1.1.1.1**; cloudflared 2026.5.2 vs latest 2026.12.0.
+- **Next (04:58):** ports/hosts, errish trend, spend, watchdog, backup check.
 
 ## Status: 🟢 GREEN — ports 7/7 · hosts 8/8 (10-list) · watchdog ok · tunnel 0 errish today (quiet ~4h20m since 22:35Z event) · backup 2026-12-16_02-00 ✅ · 00:58 · 🔴 LaunchDaemon fix + auto-update + Ethernet/DNS awaiting Mr D
 
